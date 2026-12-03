@@ -1,23 +1,13 @@
 {
   "name": "polyphony",
   "owner": { "name": "OmarRebai" },
-  "metadata": { "description": "polyphony: orchestrates Claude Code skill plugins with one owner skill per phase. Lists ponytail and caveman from their owners' repos so one install brings everything." },
+  "metadata": { "description": "polyphony: orchestrates Claude Code skill plugins with one owner skill per phase. Depends on superpowers, ponytail and caveman from their owners' marketplaces." },
   "plugins": [
     {
       "name": "polyphony",
       "source": "./plugins/polyphony",
-      "description": "One owner skill per phase: route guard, graphify gate, skill hints, debug duel, rules injection. Pulls in superpowers, ponytail and caveman."
-    },
-    {
-      "name": "ponytail",
-      "source": { "source": "github", "repo": "DietrichGebert/ponytail" },
-      "description": "Dependency of polyphony, installed from its owner's repo (DietrichGebert/ponytail), latest."
-    },
-    {
-      "name": "caveman",
-      "source": { "source": "github", "repo": "JuliusBrussee/caveman" },
-      "description": "Dependency of polyphony, installed from its owner's repo (JuliusBrussee/caveman), latest."
+      "description": "One owner skill per phase: route guard, graphify gate, skill hints, debug duel, rules injection. Pulls in superpowers, ponytail and caveman from their owners' marketplaces."
     }
   ],
-  "allowCrossMarketplaceDependenciesOn": ["claude-plugins-official"]
+  "allowCrossMarketplaceDependenciesOn": ["claude-plugins-official", "ponytail", "caveman"]
 }

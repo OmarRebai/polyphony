@@ -1,6 +1,6 @@
 {
   "name": "polyphony",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Orchestrates superpowers, ponytail and caveman for Claude Code: one owner skill per phase, route guard, debug duel.",
   "author": {
     "name": "OmarRebai"
@@ -17,7 +17,7 @@
   },
   "dependencies": [
     "superpowers@claude-plugins-official",
-    "ponytail",
-    "caveman"
+    "ponytail@ponytail",
+    "caveman@caveman"
   ]
 }

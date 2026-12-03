@@ -43,14 +43,20 @@ Requires `claude`, `node`, `git`, and Python for graphify.
 
 ```sh
 pip install graphifyy   # optional extra: graphify install --platform claude (adds /graphify for docs and images)
+claude plugin marketplace add anthropics/claude-plugins-official
+claude plugin marketplace add DietrichGebert/ponytail
+claude plugin marketplace add JuliusBrussee/caveman
 claude plugin marketplace add OmarRebai/polyphony
-claude plugin install polyphony@polyphony --scope user
+claude plugin install polyphony@polyphony
 ```
 
-superpowers, ponytail and caveman install with it, each from its owner's repo. Restart Claude Code.
+superpowers, ponytail and caveman install with it, each from its owner's marketplace (`superpowers@claude-plugins-official`, `ponytail@ponytail`, `caveman@caveman`). Already have any of them? polyphony uses your copy. Restart Claude Code.
 
-- **superpowers** comes from Anthropic's `claude-plugins-official` marketplace, which the Claude Code app normally adds for you. If install says superpowers was not installed, run `claude plugin marketplace add anthropics/claude-plugins-official` and install again.
-- **Already have ponytail or caveman** from their own marketplaces (`ponytail@ponytail`, `caveman@caveman`)? Uninstall those first, or both copies load.
+Install at user scope only (the default). polyphony is a personal workflow layer: don't install it with `--scope project` or `--scope local`.
+
+All four marketplaces must be added first: Claude Code installs a dependency from another marketplace only if that marketplace is already added. Skip one and polyphony installs but fails to load. Adding a marketplace you already have is harmless.
+
+Upgrading from polyphony 0.3.0, which bundled `ponytail@polyphony` and `caveman@polyphony`? Uninstall those two after the install above, or both copies load.
 
 The install notes `1 userConfig option not yet set`: that's the `graphify` option, and unset means on.
 

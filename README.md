@@ -9,7 +9,6 @@ polyphony adds no skills of its own for the core workflow. It conducts these plu
 | [superpowers](https://github.com/obra/superpowers) | obra | design, plan, execute, debug, TDD, verify, finish branch |
 | [ponytail](https://github.com/DietrichGebert/ponytail) | DietrichGebert | smallest-change coding rules, code review |
 | [caveman](https://github.com/JuliusBrussee/caveman) | JuliusBrussee | terse output, refactor, migration, commit messages |
-| claude-md-management | Anthropic | CLAUDE.md upkeep |
 
 ## Phase owners
 
@@ -44,16 +43,14 @@ Requires `claude`, `node`, `git`, and Python for graphify.
 
 ```sh
 pip install graphifyy   # optional extra: graphify install --platform claude (adds /graphify for docs and images)
-claude plugin marketplace add anthropics/claude-plugins-official
-claude plugin marketplace add DietrichGebert/ponytail
-claude plugin marketplace add JuliusBrussee/caveman
 claude plugin marketplace add OmarRebai/polyphony
 claude plugin install polyphony@polyphony --scope user
 ```
 
-Dependencies (superpowers, claude-md-management, ponytail, caveman) install with it. Restart Claude Code.
+superpowers, ponytail and caveman install with it, each from its owner's repo. Restart Claude Code.
 
-All four marketplaces must be added first: Claude Code installs cross-marketplace dependencies only from marketplaces you already have. Without `claude-plugins-official`, polyphony installs but fails to load. Adding a marketplace you already have is harmless.
+- **superpowers** comes from Anthropic's `claude-plugins-official` marketplace, which the Claude Code app normally adds for you. If install says superpowers was not installed, run `claude plugin marketplace add anthropics/claude-plugins-official` and install again.
+- **Already have ponytail or caveman** from their own marketplaces (`ponytail@ponytail`, `caveman@caveman`)? Uninstall those first, or both copies load.
 
 The install notes `1 userConfig option not yet set`: that's the `graphify` option, and unset means on.
 

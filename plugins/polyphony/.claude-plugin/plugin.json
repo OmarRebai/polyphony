@@ -1,6 +1,6 @@
 {
   "name": "polyphony",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Orchestrates superpowers, ponytail and caveman for Claude Code: one owner skill per phase, route guard, debug duel.",
   "author": { "name": "OmarRebai" },
   "repository": "https://github.com/OmarRebai/polyphony",

@@ -44,19 +44,22 @@ Requires `claude`, `node`, `git`, and Python for graphify.
 
 ```sh
 pip install graphifyy   # optional extra: graphify install --platform claude (adds /graphify for docs and images)
+claude plugin marketplace add anthropics/claude-plugins-official
 claude plugin marketplace add DietrichGebert/ponytail
 claude plugin marketplace add JuliusBrussee/caveman
 claude plugin marketplace add OmarRebai/polyphony
 claude plugin install polyphony@polyphony --scope user
 ```
 
-Dependencies install with it. Restart Claude Code.
+Dependencies (superpowers, claude-md-management, ponytail, caveman) install with it. Restart Claude Code.
 
-The ponytail and caveman marketplaces must be added first: Claude Code installs cross-marketplace dependencies only from marketplaces you already have.
+All four marketplaces must be added first: Claude Code installs cross-marketplace dependencies only from marketplaces you already have. Without `claude-plugins-official`, polyphony installs but fails to load. Adding a marketplace you already have is harmless.
+
+The install notes `1 userConfig option not yet set`: that's the `graphify` option, and unset means on.
 
 ## Recommended settings (optional)
 
-Plugins can't ship settings, so polyphony never touches yours. To use the setup it was tuned with, merge this into `~/.claude/settings.json` (all users) or a repo's `.claude/settings.json` (one project):
+Plugins can't ship settings, so polyphony never changes yours on its own. Type `/polyphony:setup` in Claude Code: it asks which file (user, project shared, or project local), shows the changes, asks before writing, never overwrites a value you set, and checks graphify. Or merge this by hand into `~/.claude/settings.json` (all projects) or a repo's `.claude/settings.json` (one project):
 
 ```json
 {

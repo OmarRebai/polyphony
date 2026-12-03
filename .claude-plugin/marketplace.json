@@ -1,0 +1,13 @@
+{
+  "name": "polyphony",
+  "owner": { "name": "OmarRebai" },
+  "metadata": { "description": "polyphony: orchestrates Claude Code skill plugins with one owner skill per phase. Depends on plugins from their original marketplaces." },
+  "plugins": [
+    {
+      "name": "polyphony",
+      "source": "./plugins/polyphony",
+      "description": "One owner skill per phase: route guard, skill hints, debug duel, rules injection. Pulls in superpowers, ponytail, caveman, claude-md-management from their original marketplaces."
+    }
+  ],
+  "allowCrossMarketplaceDependenciesOn": ["claude-plugins-official", "ponytail", "caveman"]
+}
